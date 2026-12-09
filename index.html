@@ -112,20 +112,40 @@ grid.onclick = async function (e) {
 bar.onclick = function () { err.textContent = ""; back.classList.add("show"); };
 back.onclick = function (e) { if (e.target === back) back.classList.remove("show"); };
 send.onclick = async function () {
-  const uName = name.value.trim(), uPhone = phone.value.trim();
-  if (!uName || uPhone.replace(/\D/g, "").length < 7) { err.textContent = "Укажите имя и телефон"; return; }
+  var uName = name.value.trim();
+  var uPhone = phone.value.trim();
+  if (!uName || uPhone.replace(/\D/g, "").length < 7) {
+    err.textContent = "Укажите имя и телефон";
+    return;
+  }
   localStorage.setItem("u_name", uName);
   localStorage.setItem("u_phone", uPhone);
-  const items = MENU.filter(function (x) { return cart[x.id] > 0; }).map(function (x) { return { id: x.id, qty: cart[x.id] }; });
+  var items = MENU.filter(function (x) { return cart[x.id] > 0; })
+    .map(function (x) { return { id: x.id, qty: cart[x.id] }; });
   send.disabled = true;
+  err.textContent = "Отправка...";
   try {
-    const r = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ name: uName, phone: uPhone, items: items }) });
-    const o = await r.json();
-    if (!o.ok) { err.textContent = o.error || "Ошибка"; send.disabled = false; return; }
-    sheet.innerHTML = '<div style="text-align:center;padding:12px"><b>Заказ #' + o.orderNo + ' принят</b><br><br><button class="send" onclick="window.Telegram.WebApp.close()">Готово</button></div>';
-  } catch (z) { err.textContent = "Ошибка отправки"; send.disabled = false; }
+    var r = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ name: uName, phone: uPhone, items: items })
+    });
+    var txt = await r.text();
+    var o = JSON.parse(txt);
+    if (!o.ok) {
+      err.textContent = o.error || "Ошибка";
+      send.disabled = false;
+      return;
+    }
+    sheet.innerHTML = "<b>Заказ #" + o.orderNo + " принят</b>";
+    load();
+  } catch (z) {
+    err.textContent = "Ошибка: " + (z && z.message ? z.message : "сеть");
+    send.disabled = false;
+  }
 };
 load();
+  
 </script>
 </body>
 </html>
