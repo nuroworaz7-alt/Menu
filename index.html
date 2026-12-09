@@ -1,167 +1,131 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>Меню на сегодня</title>
-  <script src="https://telegram.org"></script>
-  <style>
-    :root{--bg:#121110;--card:#1c1a18;--text:#f6f3ee;--muted:#a8a198;--acc:#ff6b35;--line:#2b2724}
-    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-    body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);padding:16px 16px 104px}
-    .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
-    h1{margin:0;font-size:22px}
-    .sub{font-size:13px;color:var(--muted)}
-    .tabs{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto}
-    .tab{border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 14px;border-radius:999px;font-size:14px;white-space:nowrap}
-    .tab.on{background:var(--acc);color:#121110;border-color:var(--acc);font-weight:700}
-    .grid{display:grid;gap:12px}
-    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-    .pic{height:150px;background:#26221f center/cover no-repeat;position:relative}
-    .badge{position:absolute;left:10px;bottom:10px;background:rgba(18,17,16,.84);padding:4px 9px;border-radius:999px;font-size:12px}
-    .body{padding:12px 14px 14px}
-    .name{font-size:17px;font-weight:700;margin:0 0 4px}
-    .meta{font-size:13px;color:var(--muted);margin-bottom:12px}
-    .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-    .price{font-size:18px;font-weight:800}
-    .add{border:0;background:var(--acc);color:#121110;font-weight:700;padding:10px 16px;border-radius:12px;font-size:14px}
-    .qty{display:flex;align-items:center;background:#26221f;border-radius:12px;overflow:hidden}
-    .qty button{width:36px;height:38px;border:0;background:none;color:var(--text);font-size:18px;font-weight:700}
-    .qty span{min-width:26px;text-align:center;font-weight:700}
-    .bar{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));background:var(--acc);color:#121110;border:0;border-radius:16px;padding:15px 18px;font-size:16px;font-weight:800;display:flex;justify-content:space-between;transform:translateY(140%);transition:.22s ease}
-    .bar.show{transform:translateY(0)}
-    .back{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end}
-    .back.show{display:flex}
-    .sheet{width:100%;background:var(--card);border-radius:22px 22px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-    .sum{font-size:14px;color:var(--muted);margin:6px 0 14px;line-height:1.45}
-    input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:#121110;color:var(--text);font-size:16px;margin-bottom:10px}
-    .send{width:100%;padding:15px;border:0;border-radius:14px;background:var(--acc);color:#121110;font-size:16px;font-weight:800}
-    .send:disabled{opacity:.6}
-    .err{color:#ff8a65;font-size:13px;min-height:18px;margin-bottom:6px}
-    .done{text-align:center;padding:18px 6px}
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Меню</title>
+<script src="https://telegram.org/js/telegram-web-app.js
+  "></script>
+  
+<style>
+:root{--bg:#121110;--card:#1c1a18;--text:#f6f3ee;--muted:#a8a198;--acc:#ff6b35;--line:#2b2724}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);padding:16px 16px 104px}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+h1{margin:0;font-size:22px}.sub{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 14px;border-radius:999px;font-size:14px;white-space:nowrap}
+.tab.on{background:var(--acc);color:#121110;border-color:var(--acc);font-weight:700}
+.grid{display:grid;gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.pic{height:140px;background:#26221f center/cover no-repeat;position:relative}
+.badge{position:absolute;left:10px;bottom:10px;background:rgba(18,17,16,.84);padding:4px 9px;border-radius:999px;font-size:12px}
+.body{padding:12px 14px 14px}.name{font-size:17px;font-weight:700;margin:0 0 4px}.meta{font-size:13px;color:var(--muted);margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:center}.price{font-size:18px;font-weight:800}
+.add,.send,.mini button{border:0;background:var(--acc);color:#121110;font-weight:800;border-radius:12px}
+.add{padding:10px 16px;font-size:14px}
+.qty{display:flex;align-items:center;background:#26221f;border-radius:12px}
+.qty button{width:36px;height:38px;border:0;background:none;color:var(--text);font-size:18px;font-weight:700}
+.qty span{min-width:26px;text-align:center;font-weight:700}
+.bar{position:fixed;left:16px;right:16px;bottom:16px;background:var(--acc);color:#121110;border:0;border-radius:16px;padding:15px 18px;font-size:16px;font-weight:800;display:flex;justify-content:space-between;transform:translateY(140%);transition:.2s}
+.bar.show{transform:translateY(0)}
+.back{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end}.back.show{display:flex}
+.sheet{width:100%;background:var(--card);border-radius:22px 22px 0 0;padding:18px 16px 24px;border-top:1px solid var(--line)}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#121110;color:var(--text);font-size:16px;margin-bottom:10px}
+.send{width:100%;padding:15px;font-size:16px}.err{color:#ff8a65;font-size:13px;min-height:18px;margin-bottom:6px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.box b{display:block;font-size:16px;margin-top:4px}.mini{display:flex;gap:8px}.mini input{margin:0;padding:10px;font-size:14px}.mini button{padding:0 14px}
+</style>
 </head>
 <body>
-  <div class="top">
-    <h1>Готово сегодня</h1>
-    <div class="sub">12:00–20:00</div>
-  </div>
-  <div class="tabs" id="tabs"></div>
-  <div class="grid" id="grid"></div>
-
-  <button class="bar" id="bar">
-    <span id="barLeft"></span>
-    <span>Оформить →</span>
-  </button>
-
-  <div class="back" id="back">
-    <div class="sheet" id="sheet">
-      <div style="font-size:18px;font-weight:800">Имя и телефон</div>
-      <div class="sum" id="sum"></div>
-      <input id="name" placeholder="Ваше имя" autocomplete="name" />
-      <input id="phone" type="tel" placeholder="+375 ..." autocomplete="tel" />
-      <div class="err" id="err"></div>
-      <button class="send" id="send">Отправить заказ</button>
-    </div>
-  </div>
-
-  <script>
-    const CURRENCY = "BYN";
-    const ORDER_URL = "https://sunucun.com";
-    const MENU = [
-      { id: "thigh", name: "Бедро на гриле", cat: "Гриль", portion: "250 г", left: 6, price: 12, img: "https://example.com" },
-      { id: "plov", name: "Плов из курицы", cat: "Горячее", portion: "350 г", left: 5, price: 13, img: "https://example.com" },
-      { id: "lule", name: "Люля-кебаб", cat: "Гриль", portion: "220 г", left: 4, price: 14, img: "https://example.com" },
-      { id: "lagman", name: "Суп лагман с говядиной", cat: "Супы", portion: "400 мл", left: 5, price: 15, img: "https://example.com" }
-    ];
-
-    const tg = window.Telegram?.WebApp;
-    tg?.ready();
-    tg?.expand();
-
-    const cart = {};
-    let cat = "Все";
-    const buzz = (t = "light") => tg?.HapticFeedback?.impactOccurred?.(t);
-    const fmt = (n) => `${n} ${CURRENCY}`;
-
-    name.value = localStorage.getItem("u_name") || tg?.initDataUnsafe?.user?.first_name || "";
-    phone.value = localStorage.getItem("u_phone") || "";
-
-    function render() {
-      const cats = ["Все", ...new Set(MENU.map((x) => x.cat))];
-      tabs.innerHTML = cats.map((c) => `<button class="tab ${c === cat ? "on" : ""}" data-c="${c}">${c}</button>`).join("");
-      grid.innerHTML = MENU.filter((x) => cat === "Все" || x.cat === cat).map((x) => {
-        const q = cart[x.id] || 0;
-        const ctrl = q
-          ? `<div class="qty"><button data-d="-1" data-id="${x.id}">−</button><span>${q}</span><button data-d="1" data-id="${x.id}">+</button></div>`
-          : `<button class="add" data-d="1" data-id="${x.id}">В корзину</button>`;
-        return `<div class="card">
-          <div class="pic" style="background-image:url('${x.img}')"><span class="badge">Осталось ${x.left}</span></div>
-          <div class="body">
-            <div class="name">${x.name}</div>
-            <div class="meta">${x.portion}</div>
-            <div class="row"><div class="price">${fmt(x.price)}</div>${ctrl}</div>
-          </div>
-        </div>`;
-      }).join("");
-
-      const items = MENU.filter((x) => cart[x.id] > 0);
-      const count = items.reduce((s, x) => s + cart[x.id], 0);
-      const total = items.reduce((s, x) => s + cart[x.id] * x.price, 0);
-      barLeft.textContent = `${count} поз. • ${fmt(total)}`;
-      bar.classList.toggle("show", count > 0);
-      sum.innerHTML = items.map((x) => `${cart[x.id]}× ${x.name}`).join("<br>") + `<br><b>Итого: ${fmt(total)}</b>`;
-    }
-
-    tabs.onclick = (e) => {
-      if (!e.target.dataset.c) return;
-      cat = e.target.dataset.c;
-      buzz();
-      render();
-    };
-
-    grid.onclick = (e) => {
-      const { id, d } = e.target.dataset;
-      if (!id) return;
-      const item = MENU.find((x) => x.id === id);
-      cart[id] = Math.max(0, Math.min(item.left, (cart[id] || 0) + Number(d)));
-      buzz();
-      render();
-    };
-
-    bar.onclick = () => { err.textContent = ""; back.classList.add("show"); buzz("medium"); };
-    back.onclick = (e) => { if (e.target === back) back.classList.remove("show"); };
-
-    send.onclick = async () => {
-      const uName = name.value.trim();
-      const uPhone = phone.value.trim();
-      if (!uName || uPhone.replace(/\D/g, "").length < 7) {
-        err.textContent = "Укажите имя и телефон";
-        return;
-      }
-      localStorage.setItem("u_name", uName);
-      localStorage.setItem("u_phone", uPhone);
-      const items = MENU.filter((x) => cart[x.id] > 0).map((x) => ({ id: x.id, name: x.name, qty: cart[x.id], price: x.price }));
-      const total = items.reduce((s, x) => s + x.qty * x.price, 0);
-
-      send.disabled = true;
-      err.textContent = "";
-      try {
-        const res = await fetch(ORDER_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: uName, phone: uPhone, items, total, currency: CURRENCY, initData: tg?.initData || "" })
-        });
-        if (!res.ok) throw new Error();
-        buzz("heavy");
-        sheet.innerHTML = `<div class="done"><div style="font-size:20px;font-weight:800;margin-bottom:6px">Заказ принят</div><div class="sub" style="margin-bottom:16px">Скоро свяжемся с вами</div><button class="send" onclick="window.Telegram?.WebApp?.close()">Готово</button></div>`;
-      } catch {
-        err.textContent = "Не удалось отправить, попробуйте ещё раз";
-        send.disabled = false;
-      }
-    };
-
-    render();
-  </script>
+<div class="top"><h1>Готово сегодня</h1><div class="sub">12:00–20:00</div></div>
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+<button class="bar" id="bar"><span id="barLeft"></span><span>Оформить →</span></button>
+<div class="back" id="back"><div class="sheet" id="sheet">
+<div style="font-size:18px;font-weight:800">Имя и телефон</div>
+<div class="meta" id="sum"></div>
+<input id="name" placeholder="Ваше имя" />
+<input id="phone" type="tel" placeholder="+375 ..." />
+<div class="err" id="err"></div>
+<button class="send" id="send">Отправить заказ</button>
+</div></div>
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbxF8KRwG-Wc27AVAhITpcIM268WjQMfhoZZhs5uZR8i5cJ__U7G86dmutX5FlIiVPtmNQ/exec";
+const ADMIN_ID = "7604043344";
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+const isAdmin = String((tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || "") === ADMIN_ID;
+let MENU = new Array(), ADMIN = null, cat = "Все";
+const cart = {};
+const fmt = function (n) { return n + " BYN"; };
+name.value = localStorage.getItem("u_name") || (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) || "";
+phone.value = localStorage.getItem("u_phone") || "";
+async function load() {
+  grid.innerHTML = '<div class="sub">Загрузка...</div>';
+  const r = await fetch(isAdmin ? API_URL + "?admin=" + encodeURIComponent(ADMIN_ID) : API_URL);
+  const d = await r.json();
+  MENU = d.items || new Array();
+  ADMIN = d.admin || null;
+  render();
+}
+function renderAdmin() {
+  bar.classList.remove("show");
+  const a = ADMIN || { ciro: 0, maliyet: 0, kar: 0, orders: new Array(), stock: new Array() };
+  grid.innerHTML = '<div class="kpi"><div class="box"><span class="sub">Выручка</span><b>' + fmt(a.ciro) + '</b></div><div class="box"><span class="sub">Закупка</span><b>' + fmt(a.maliyet) + '</b></div><div class="box"><span class="sub">Прибыль</span><b>' + fmt(a.kar) + '</b></div></div>' +
+    a.stock.map(function (s) { return '<div class="card"><div class="body"><div class="name">' + s.name + '</div><div class="meta">Остаток: ' + s.left + ' • Закупка: ' + fmt(s.cost) + '</div><div class="mini"><input type="number" id="q_' + s.id + '" placeholder="+шт" /><input type="number" id="c_' + s.id + '" value="' + s.cost + '" /><button data-restock="' + s.id + '">+</button></div></div></div>'; }).join("") +
+    a.orders.map(function (o) { return '<div class="card"><div class="body"><div class="name">#' + o.no + ' • ' + o.ad + '</div><div class="meta">' + o.tel + ' • ' + o.urunler + '</div><div class="price">' + fmt(o.ciro) + ' <span class="sub">(+' + fmt(o.kar) + ')</span></div></div></div>'; }).join("");
+}
+function render() {
+  const cats = new Array("Все").concat(Array.from(new Set(MENU.map(function (x) { return x.cat; }))));
+  if (isAdmin) cats.push("Админ");
+  tabs.innerHTML = cats.map(function (c) { return '<button class="tab ' + (c === cat ? "on" : "") + '" data-c="' + c + '">' + c + '</button>'; }).join("");
+  if (cat === "Админ") return renderAdmin();
+  const list = MENU.filter(function (x) { return cat === "Все" || x.cat === cat; });
+  grid.innerHTML = list.map(function (x) {
+    const q = cart[x.id] || 0;
+    const ctrl = q ? '<div class="qty"><button data-d="-1" data-id="' + x.id + '">−</button><span>' + q + '</span><button data-d="1" data-id="' + x.id + '">+</button></div>' : '<button class="add" data-d="1" data-id="' + x.id + '">В корзину</button>';
+    return '<div class="card"><div class="pic" style="' + (x.img ? "background-image:url('" + x.img + "')" : "") + '"><span class="badge">Осталось ' + x.left + '</span></div><div class="body"><div class="name">' + x.name + '</div><div class="meta">' + x.portion + '</div><div class="row"><div class="price">' + fmt(x.price) + '</div>' + ctrl + '</div></div></div>';
+  }).join("") || '<div class="sub">Пусто</div>';
+  const items = MENU.filter(function (x) { return cart[x.id] > 0; });
+  const count = items.reduce(function (s, x) { return s + cart[x.id]; }, 0);
+  const total = items.reduce(function (s, x) { return s + cart[x.id] * x.price; }, 0);
+  barLeft.textContent = count + " поз. • " + fmt(total);
+  bar.classList.toggle("show", count > 0);
+  sum.innerHTML = items.map(function (x) { return cart[x.id] + "× " + x.name; }).join("<br>") + "<br><b>Итого: " + fmt(total) + "</b>";
+}
+tabs.onclick = function (e) { if (e.target.dataset.c) { cat = e.target.dataset.c; render(); } };
+grid.onclick = async function (e) {
+  const rid = e.target.dataset.restock;
+  if (rid) {
+    const qty = Number(document.getElementById("q_" + rid).value || 0);
+    const cost = Number(document.getElementById("c_" + rid).value || 0);
+    if (qty < 1) return;
+    await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "restock", adminId: ADMIN_ID, id: rid, qty: qty, cost: cost }) });
+    return load();
+  }
+  const id = e.target.dataset.id, d = e.target.dataset.d;
+  if (!id) return;
+  const item = MENU.find(function (x) { return x.id === id; });
+  cart[id] = Math.max(0, Math.min(item.left, (cart[id] || 0) + Number(d)));
+  render();
+};
+bar.onclick = function () { err.textContent = ""; back.classList.add("show"); };
+back.onclick = function (e) { if (e.target === back) back.classList.remove("show"); };
+send.onclick = async function () {
+  const uName = name.value.trim(), uPhone = phone.value.trim();
+  if (!uName || uPhone.replace(/\D/g, "").length < 7) { err.textContent = "Укажите имя и телефон"; return; }
+  localStorage.setItem("u_name", uName);
+  localStorage.setItem("u_phone", uPhone);
+  const items = MENU.filter(function (x) { return cart[x.id] > 0; }).map(function (x) { return { id: x.id, qty: cart[x.id] }; });
+  send.disabled = true;
+  try {
+    const r = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ name: uName, phone: uPhone, items: items }) });
+    const o = await r.json();
+    if (!o.ok) { err.textContent = o.error || "Ошибка"; send.disabled = false; return; }
+    sheet.innerHTML = '<div style="text-align:center;padding:12px"><b>Заказ #' + o.orderNo + ' принят</b><br><br><button class="send" onclick="window.Telegram.WebApp.close()">Готово</button></div>';
+  } catch (z) { err.textContent = "Ошибка отправки"; send.disabled = false; }
+};
+load();
+</script>
 </body>
 </html>
