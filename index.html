@@ -104,7 +104,29 @@ const delItem=id=>run({action:"delete_item",id});
 const saveItem=id=>run({action:"update_item",id,stock:+$("stk_"+id).value||0,price:+$("prc_"+id).value||0,cost:+$("cst_"+id).value||0});
 const setOrder=(row,action)=>run({action,row});
 const resetPeriod=()=>run({action:"reset"});
-async function sendOrder(){const items=Object.entries(cart).map(([id,qty])=>({id,qty}));if(!items.length)return msg("Добавь блюдо в корзину");const r=await post({action:"order",items,phone:$("phone").value.trim(),address:$("address").value.trim(),comment:$("comment").value.trim()});if(!r.ok)return msg(r.error||"Ошибка");cart={};await load();msg("Заказ принят!");}
+let sending=false;
+async function sendOrder(){
+  if(sending)return;
+  const items=Object.entries(cart).map(([id,qty])=>({id,qty}));
+  if(!items.length)return msg("Добавь блюдо в корзину");
+  const btn=document.querySelector("#cartBar button");
+  let ok=false;
+  sending=true;btn.disabled=true;btn.textContent="Отправка...";
+  try{
+    const r=await post({action:"order",items,phone:$("phone").value.trim(),address:$("address").value.trim(),comment:$("comment").value.trim()});
+    if(!r.ok)return msg(r.error||"Ошибка");
+    ok=true;cart={};await load();
+    btn.style.background="#16a34a";btn.textContent="Принято ✓";
+    tg?.HapticFeedback?.notificationOccurred?.("success");
+    msg("Заказ принят!");
+    setTimeout(()=>{btn.style.background="";btn.textContent="Заказать";btn.disabled=false;sending=false;},2500);
+  }catch(e){
+    msg("Ошибка сети");
+  }finally{
+    if(!ok){sending=false;btn.disabled=false;btn.textContent="Заказать";}
+  }
+}
+  
 const s=document.createElement("script");
 s.src=["https://telegram",".org/js/","telegram-web-app.js"].join("");
 s.onload=()=>{tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();initData=tg?.initData||"";load();};
