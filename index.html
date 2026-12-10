@@ -4,7 +4,6 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Кухня №1</title>
-<script src="https://telegram.org"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:#111 linear-gradient(rgba(17,17,17,.72),rgba(17,17,17,.72)),url("./IMG_20261210_134811.jpg") center/cover no-repeat;color:#fff;font-family:system-ui,sans-serif;padding:14px 14px 96px}
@@ -49,14 +48,23 @@ input{width:100%;background:rgba(18,18,20,.92);color:#fff;border:1px solid #333;
 </div>
 <div id="cartBar" class="bar row"><strong id="sum">0 BYN</strong><button onclick="sendOrder()">Заказать</button></div>
 <script>
-const API="https://google.com";
-const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
-const initData=tg?.initData||"";
-let state={menu:[],isAdmin:false,admin:null},tab="Все",cart={};
+const API=["https://script.","https://google.com","AKfycbxbWsEtkzMBX2tYADxecB5J_rx2efeaelrz-epC_RwTv8oijQgZse3bVZqTe9sFpAS2yg","/exec"].join("");
 const $=id=>document.getElementById(id);
+let tg=null,initData="",state={menu:[],isAdmin:false,admin:null},tab="Все",cart={};
 const msg=t=>tg?.showAlert?tg.showAlert(t):alert(t);
-async function load(){const r=await fetch(API+"?initData="+encodeURIComponent(initData));state=await r.json();render();}
-async function post(p){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...p,initData})});return r.json();}
+async function load(){
+  try{
+    const r=await fetch(API+"?initData="+encodeURIComponent(initData));
+    state=await r.json();
+    render();
+  }catch(e){
+    $("list").textContent="Ошибка: "+e.message;
+  }
+}
+async function post(p){
+  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...p,initData})});
+  return r.json();
+}
 function setTab(t){tab=t;render();}
 function add(id,d){const m=state.menu.find(x=>x.id===id);if(!m)return;const n=Math.max(0,Math.min(m.stock,(cart[id]||0)+d));n?cart[id]=n:delete cart[id];render();}
 function render(){
@@ -88,7 +96,11 @@ const saveItem=id=>run({action:"update_item",id,stock:+$("stk_"+id).value||0,pri
 const setOrder=(row,action)=>run({action,row});
 const resetPeriod=()=>run({action:"reset"});
 async function sendOrder(){const items=Object.entries(cart).map(([id,qty])=>({id,qty}));if(!items.length)return msg("Добавь блюдо в корзину");const r=await post({action:"order",items,phone:$("phone").value.trim(),address:$("address").value.trim(),comment:$("comment").value.trim()});if(!r.ok)return msg(r.error||"Ошибка");cart={};await load();msg("Заказ принят!");}
-load();
+const s=document.createElement("script");
+s.src=["https://telegram",".org/js/","telegram-web-app.js"].join("");
+s.onload=()=>{tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();initData=tg?.initData||"";load();};
+s.onerror=load;
+document.head.appendChild(s);
 </script>
 </body>
 </html>
