@@ -1,230 +1,94 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Кухня №1</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:#111 linear-gradient(rgba(17,17,17,.72),rgba(17,17,17,.72)),url("./IMG_20261210_134811.jpg") center/cover no-repeat;color:#fff;font-family:system-ui,sans-serif;padding:14px 14px 96px}
-    .top,.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-    .tabs{display:flex;gap:8px;overflow-x:auto;margin:12px 0}
-    .tab{background:#1c1c1e;color:#ddd;border:0;border-radius:999px;padding:8px 14px;white-space:nowrap}
-    .tab.on{background:#f96316;color:#fff;font-weight:700}
-    .card{background:rgba(28,28,30,.9);border-radius:14px;padding:12px;margin-bottom:12px}
-    .card img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:8px}
-    .muted{color:#9ca3af;font-size:13px}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-    .stat{background:rgba(28,28,30,.9);border-radius:12px;padding:10px}
-    .stat strong{display:block;font-size:18px;margin-top:4px}
-    button{background:#f96316;color:#fff;border:0;border-radius:10px;padding:9px 13px;font-weight:700}
-    button.gray{background:#2c2c2e}
-    button.red{background:#991b1b}
-    input{width:100%;background:rgba(18,18,20,.92);color:#fff;border:1px solid #333;border-radius:10px;padding:9px;margin-top:8px}
-    .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
-    .bar{position:fixed;left:12px;right:12px;bottom:12px;background:rgba(28,28,30,.95);border:1px solid #333;border-radius:14px;padding:10px 12px}
-    .hide{display:none}
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Кухня №1</title>
+<script src="https://telegram.org"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#111 linear-gradient(rgba(17,17,17,.72),rgba(17,17,17,.72)),url("./IMG_20261210_134811.jpg") center/cover no-repeat;color:#fff;font-family:system-ui,sans-serif;padding:14px 14px 96px}
+.top,.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:12px 0}
+.tab{background:#1c1c1e;color:#ddd;border:0;border-radius:999px;padding:8px 14px;white-space:nowrap}
+.tab.on{background:#f96316;color:#fff;font-weight:700}
+.card{background:rgba(28,28,30,.9);border-radius:14px;padding:12px;margin-bottom:12px}
+.card img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:8px}
+.muted{color:#9ca3af;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:rgba(28,28,30,.9);border-radius:12px;padding:10px}
+.stat strong{display:block;font-size:18px;margin-top:4px}
+button{background:#f96316;color:#fff;border:0;border-radius:10px;padding:9px 13px;font-weight:700}
+button.gray{background:#2c2c2e}
+button.red{background:#991b1b}
+input{width:100%;background:rgba(18,18,20,.92);color:#fff;border:1px solid #333;border-radius:10px;padding:9px;margin-top:8px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;background:rgba(28,28,30,.95);border:1px solid #333;border-radius:14px;padding:10px 12px}
+.hide{display:none}
+</style>
 </head>
 <body>
-  <div class="top">
-    <h2 style="margin:0">Готово сегодня</h2>
-    <span class="muted">12:00–20:00</span>
+<div class="top"><h2 style="margin:0">Готово сегодня</h2><span class="muted">12:00–20:00</span></div>
+<div id="tabs" class="tabs"></div>
+<div id="shopView">
+  <div id="list">Загрузка...</div>
+  <input id="phone" placeholder="Телефон (+375...)" />
+  <input id="address" placeholder="Адрес (пусто = самовывоз)" />
+  <input id="comment" placeholder="Комментарий" />
+</div>
+<div id="adminView" class="hide">
+  <div class="stats">
+    <div class="stat"><span class="muted">Выручка</span><strong id="rev">0 BYN</strong></div>
+    <div class="stat"><span class="muted">Закупка</span><strong id="cst">0 BYN</strong></div>
+    <div class="stat"><span class="muted">Прибыль</span><strong id="prf">0 BYN</strong></div>
   </div>
-
-  <div id="tabs" class="tabs"></div>
-
-  <div id="shopView">
-    <div id="list">Загрузка...</div>
-    <input id="phone" placeholder="Телефон (+375...)" />
-    <input id="address" placeholder="Адрес (пусто = самовывоз)" />
-    <input id="comment" placeholder="Комментарий" />
-  </div>
-
-  <div id="adminView" class="hide">
-    <div class="stats">
-      <div class="stat"><span class="muted">Выручка</span><strong id="rev">0 BYN</strong></div>
-      <div class="stat"><span class="muted">Закупка</span><strong id="cst">0 BYN</strong></div>
-      <div class="stat"><span class="muted">Прибыль</span><strong id="prf">0 BYN</strong></div>
-    </div>
-    <div class="row" style="margin-bottom:12px">
-      <strong>Управление</strong>
-      <button class="red" onclick="resetPeriod()">Сбросить</button>
-    </div>
-    <div id="adminItems"></div>
-    <h3>Заказы</h3>
-    <div id="adminOrders"></div>
-  </div>
-
-  <div id="cartBar" class="bar row">
-    <strong id="sum">0 BYN</strong>
-    <button onclick="sendOrder()">Заказать</button>
-  </div>
-
-  <script>
-    const API = "https://script.google.com/macros/s/AKfycbxjBCaJ5dhWq2Nk6hDwSmQdL3Vhe9idowsSxkK9SfYfPqFgzYojSqh5Zl91lHdWob3toA/exec";
-    const tg = window.Telegram?.WebApp;
-    tg?.ready();
-    tg?.expand();
-
-    const initData = tg?.initData || "";
-    let state = { menu: [], isAdmin: false, admin: null };
-    let tab = "Все";
-    let cart = {};
-
-    function msg(t) {
-      tg?.showAlert ? tg.showAlert(t) : alert(t);
-    }
-
-    async function load() {
-      const url = API + "?initData=" + encodeURIComponent(initData);
-      const r = await fetch(url);
-      state = await r.json();
-      render();
-    }
-
-    async function post(payload) {
-      const r = await fetch(API, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ ...payload, initData })
-      });
-      return r.json();
-    }
-
-    function setTab(t) {
-      tab = t;
-      render();
-    }
-
-    function add(id, delta) {
-      const item = state.menu.find((x) => x.id === id);
-      if (!item) return;
-      const next = Math.max(0, Math.min(item.stock, (cart[id] || 0) + delta));
-      if (next === 0) delete cart[id];
-      else cart[id] = next;
-      render();
-    }
-
-    function render() {
-      const cats = ["Все", ...new Set(state.menu.map((m) => m.category).filter(Boolean))];
-      if (state.isAdmin) cats.push("Админ");
-
-      document.getElementById("tabs").innerHTML = cats
-        .map((c) => `<button class="tab ${tab === c ? "on" : ""}" onclick="setTab('${c}')">${c}</button>`)
-        .join("");
-
-      const inAdmin = tab === "Админ" && state.isAdmin;
-      document.getElementById("shopView").classList.toggle("hide", inAdmin);
-      document.getElementById("cartBar").classList.toggle("hide", inAdmin);
-      document.getElementById("adminView").classList.toggle("hide", !inAdmin);
-
-      if (!inAdmin) renderShop();
-      else renderAdmin();
-    }
-
-    function renderShop() {
-      const items = tab === "Все" ? state.menu : state.menu.filter((m) => m.category === tab);
-      document.getElementById("list").innerHTML = items.map((m) => `
-        <div class="card">
-          ${m.image ? `<img src="${m.image}" alt="">` : ""}
-          <div class="muted">Осталось ${m.stock}</div>
-          <h3 style="margin:6px 0 2px">${m.name}</h3>
-          <div class="muted" style="margin-bottom:10px">${m.weight || ""}</div>
-          <div class="row">
-            <strong>${m.price} BYN</strong>
-            <div class="row">
-              ${cart[m.id] ? `<button class="gray" onclick="add('${m.id}',-1)">−</button><span>${cart[m.id]}</span>` : ""}
-              <button onclick="add('${m.id}',1)" ${m.stock <= 0 ? "disabled" : ""}>В корзину</button>
-            </div>
-          </div>
-        </div>`).join("") || '<div class="muted">Пусто</div>';
-
-      const total = Object.entries(cart).reduce((s, [id, qty]) => {
-        const m = state.menu.find((x) => x.id === id);
-        return s + (m ? m.price * qty : 0);
-      }, 0);
-      document.getElementById("sum").textContent = total + " BYN";
-    }
-
-    function renderAdmin() {
-      const a = state.admin || { revenue: 0, costTotal: 0, profit: 0, orders: [] };
-      document.getElementById("rev").textContent = a.revenue + " BYN";
-      document.getElementById("cst").textContent = a.costTotal + " BYN";
-      document.getElementById("prf").textContent = a.profit + " BYN";
-
-      document.getElementById("adminItems").innerHTML = state.menu.map((m) => `
-        <div class="card">
-          <strong>${m.name}</strong>
-          <div class="muted">Остаток: ${m.stock} · Цена: ${m.price} · Закупка: ${m.cost}</div>
-          <div class="grid3">
-            <input id="add_${m.id}" type="number" placeholder="+шт" />
-            <input id="prc_${m.id}" type="number" value="${m.price}" placeholder="Цена" />
-            <input id="cst_${m.id}" type="number" value="${m.cost}" placeholder="Закупка" />
-          </div>
-          <button style="margin-top:8px;width:100%" onclick="saveItem('${m.id}')">Сохранить</button>
-        </div>`).join("");
-
-      document.getElementById("adminOrders").innerHTML = a.orders.map((o) => `
-        <div class="card">
-          <div class="row"><strong>${o.customer}</strong><span class="muted">${o.date}</span></div>
-          <div style="margin:6px 0">${o.items}</div>
-          <div class="muted">${o.total} BYN · ${o.phone} · ${o.address}</div>
-          ${o.comment && o.comment !== "-" ? `<div class="muted">${o.comment}</div>` : ""}
-          <div class="row" style="margin-top:8px">
-            <span class="muted">Статус: ${o.status}</span>
-            ${o.status === "new" ? `
-              <div class="row">
-                <button onclick="setOrder(${o.row},'mark_done')">Выдано</button>
-                <button class="gray" onclick="setOrder(${o.row},'cancel')">Отмена</button>
-              </div>` : ""}
-          </div>
-        </div>`).join("") || '<div class="muted">Заказов нет</div>';
-    }
-
-    async function sendOrder() {
-      const items = Object.entries(cart).map(([id, qty]) => ({ id, qty }));
-      if (!items.length) return msg("Добавь блюдо в корзину");
-      const res = await post({
-        action: "order",
-        items,
-        phone: document.getElementById("phone").value.trim(),
-        address: document.getElementById("address").value.trim(),
-        comment: document.getElementById("comment").value.trim()
-      });
-      if (!res.ok) return msg(res.error || "Ошибка");
-      cart = {};
-      await load();
-      msg("Заказ принят!");
-    }
-
-    async function saveItem(id) {
-      const res = await post({
-        action: "update_item",
-        id,
-        addStock: Number(document.getElementById("add_" + id).value) || 0,
-        price: Number(document.getElementById("prc_" + id).value) || 0,
-        cost: Number(document.getElementById("cst_" + id).value) || 0
-      });
-      if (!res.ok) return msg(res.error || "Ошибка");
-      await load();
-    }
-
-    async function setOrder(row, action) {
-      const res = await post({ action, row });
-      if (!res.ok) return msg(res.error || "Ошибка");
-      await load();
-    }
-
-    async function resetPeriod() {
-      const res = await post({ action: "reset" });
-      if (!res.ok) return msg(res.error || "Ошибка");
-      await load();
-    }
-
-    load();
-  </script>
+  <div class="row" style="margin-bottom:12px"><strong>Управление</strong><button class="red" onclick="resetPeriod()">Сбросить</button></div>
+  <div id="adminItems"></div>
+  <h3>Заказы</h3>
+  <div id="adminOrders"></div>
+</div>
+<div id="cartBar" class="bar row"><strong id="sum">0 BYN</strong><button onclick="sendOrder()">Заказать</button></div>
+<script>
+const API="https://google.com";
+const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
+const initData=tg?.initData||"";
+let state={menu:[],isAdmin:false,admin:null},tab="Все",cart={};
+const $=id=>document.getElementById(id);
+const msg=t=>tg?.showAlert?tg.showAlert(t):alert(t);
+async function load(){const r=await fetch(API+"?initData="+encodeURIComponent(initData));state=await r.json();render();}
+async function post(p){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...p,initData})});return r.json();}
+function setTab(t){tab=t;render();}
+function add(id,d){const m=state.menu.find(x=>x.id===id);if(!m)return;const n=Math.max(0,Math.min(m.stock,(cart[id]||0)+d));n?cart[id]=n:delete cart[id];render();}
+function render(){
+  const cats=["Все",...new Set(state.menu.map(m=>m.category).filter(Boolean))];
+  if(state.isAdmin)cats.push("Админ");
+  $("tabs").innerHTML=cats.map(c=>`<button class="tab ${tab===c?"on":""}" onclick="setTab('${c}')">${c}</button>`).join("");
+  const adm=tab==="Админ"&&state.isAdmin;
+  $("shopView").classList.toggle("hide",adm);
+  $("cartBar").classList.toggle("hide",adm);
+  $("adminView").classList.toggle("hide",!adm);
+  adm?renderAdmin():renderShop();
+}
+function renderShop(){
+  const items=tab==="Все"?state.menu:state.menu.filter(m=>m.category===tab);
+  $("list").innerHTML=items.map(m=>`<div class="card">${m.image?`<img src="${m.image}" alt="">`:""}<div class="muted">Осталось ${m.stock}</div><h3 style="margin:6px 0 2px">${m.name}</h3><div class="muted" style="margin-bottom:10px">${m.weight||""}</div><div class="row"><strong>${m.price} BYN</strong><div class="row">${cart[m.id]?`<button class="gray" onclick="add('${m.id}',-1)">−</button><span>${cart[m.id]}</span>`:""}<button onclick="add('${m.id}',1)" ${m.stock<=0?"disabled":""}>В корзину</button></div></div></div>`).join("")||'<div class="muted">Пока пусто</div>';
+  $("sum").textContent=Object.entries(cart).reduce((s,[id,q])=>{const m=state.menu.find(x=>x.id===id);return s+(m?m.price*q:0);},0)+" BYN";
+}
+function renderAdmin(){
+  const a=state.admin||{revenue:0,costTotal:0,profit:0,orders:[]};
+  $("rev").textContent=a.revenue+" BYN";$("cst").textContent=a.costTotal+" BYN";$("prf").textContent=a.profit+" BYN";
+  const form=`<div class="card"><strong>Новое блюдо</strong><input id="n_name" placeholder="Название" /><div class="grid3"><input id="n_cat" placeholder="Категория" /><input id="n_wgt" placeholder="Вес (250 г)" /><input id="n_stk" type="number" value="0" placeholder="Остаток" /></div><div class="grid3"><input id="n_prc" type="number" placeholder="Цена" /><input id="n_cst" type="number" placeholder="Закупка" /><input id="n_img" placeholder="Фото URL" /></div><button style="margin-top:8px;width:100%" onclick="addItem()">Добавить</button></div>`;
+  $("adminItems").innerHTML=form+state.menu.map(m=>`<div class="card"><div class="row"><strong>${m.name}</strong><button class="red" onclick="delItem('${m.id}')">Удалить</button></div><div class="muted">Остаток: ${m.stock} · Цена: ${m.price} · Закупка: ${m.cost}</div><div class="grid3"><input id="stk_${m.id}" type="number" value="${m.stock}" /><input id="prc_${m.id}" type="number" value="${m.price}" /><input id="cst_${m.id}" type="number" value="${m.cost}" /></div><button style="margin-top:8px;width:100%" onclick="saveItem('${m.id}')">Сохранить</button></div>`).join("");
+  $("adminOrders").innerHTML=a.orders.map(o=>`<div class="card"><div class="row"><strong>${o.customer}</strong><span class="muted">${o.date}</span></div><div style="margin:6px 0">${o.items}</div><div class="muted">${o.total} BYN · ${o.phone} · ${o.address}</div>${o.comment&&o.comment!=="-"?`<div class="muted">${o.comment}</div>`:""}<div class="row" style="margin-top:8px"><span class="muted">Статус: ${o.status}</span>${o.status==="new"?`<div class="row"><button onclick="setOrder(${o.row},'mark_done')">Выдано</button><button class="gray" onclick="setOrder(${o.row},'cancel')">Отмена</button></div>`:""}</div></div>`).join("")||'<div class="muted">Заказов нет</div>';
+}
+async function run(p,okMsg){const r=await post(p);if(!r.ok)return msg(r.error||"Ошибка");if(okMsg)msg(okMsg);await load();}
+const addItem=()=>run({action:"add_item",name:$("n_name").value.trim(),category:$("n_cat").value.trim(),weight:$("n_wgt").value.trim(),stock:+$("n_stk").value||0,price:+$("n_prc").value||0,cost:+$("n_cst").value||0,image:$("n_img").value.trim()});
+const delItem=id=>run({action:"delete_item",id});
+const saveItem=id=>run({action:"update_item",id,stock:+$("stk_"+id).value||0,price:+$("prc_"+id).value||0,cost:+$("cst_"+id).value||0});
+const setOrder=(row,action)=>run({action,row});
+const resetPeriod=()=>run({action:"reset"});
+async function sendOrder(){const items=Object.entries(cart).map(([id,qty])=>({id,qty}));if(!items.length)return msg("Добавь блюдо в корзину");const r=await post({action:"order",items,phone:$("phone").value.trim(),address:$("address").value.trim(),comment:$("comment").value.trim()});if(!r.ok)return msg(r.error||"Ошибка");cart={};await load();msg("Заказ принят!");}
+load();
+</script>
 </body>
 </html>
