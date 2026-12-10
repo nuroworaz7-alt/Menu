@@ -127,11 +127,23 @@ async function sendOrder(){
   }
 }
   
+let started=false;
+function start(){
+  if(started)return;
+  started=true;
+  tg=window.Telegram?.WebApp;
+  tg?.ready();
+  tg?.expand();
+  initData=tg?.initData||"";
+  load();
+}
 const s=document.createElement("script");
 s.src=["https://telegram",".org/js/","telegram-web-app.js"].join("");
-s.onload=()=>{tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();initData=tg?.initData||"";load();};
-s.onerror=load;
+s.onload=start;
+s.onerror=start;
 document.head.appendChild(s);
+setTimeout(start,1200);
+  
 </script>
 </body>
 </html>
