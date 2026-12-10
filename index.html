@@ -48,7 +48,8 @@ input{width:100%;background:rgba(18,18,20,.92);color:#fff;border:1px solid #333;
 </div>
 <div id="cartBar" class="bar row"><strong id="sum">0 BYN</strong><button onclick="sendOrder()">Заказать</button></div>
 <script>
-const API=["https://script.","https://google.com","AKfycbxbWsEtkzMBX2tYADxecB5J_rx2efeaelrz-epC_RwTv8oijQgZse3bVZqTe9sFpAS2yg","/exec"].join("");
+const API=["https://script.","google.com","/macros/s/","AKfycbxbWsEtkzMBX2tYADxecB5J_rx2efeaelrz-epC_RwTv8oijQgZse3bVZqTe9sFpAS2yg","/exec"].join("");
+  
 const $=id=>document.getElementById(id);
 let tg=null,initData="",state={menu:[],isAdmin:false,admin:null},tab="Все",cart={};
 const msg=t=>tg?.showAlert?tg.showAlert(t):alert(t);
