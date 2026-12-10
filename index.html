@@ -112,8 +112,8 @@ grid.onclick = async function (e) {
 bar.onclick = function () { err.textContent = ""; back.classList.add("show"); };
 back.onclick = function (e) { if (e.target === back) back.classList.remove("show"); };
 send.onclick = async function () {
-  var uName = name.value.trim();
-  var uPhone = phone.value.trim();
+  var uName = document.getElementById("name").value.trim();
+  var uPhone = document.getElementById("phone").value.trim();
   if (!uName || uPhone.replace(/\D/g, "").length < 7) {
     err.textContent = "Укажите имя и телефон";
     return;
